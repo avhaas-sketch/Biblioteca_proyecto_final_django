@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar libro</title>
+</head>
+<body>
+    <h1>Editar libro</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="titulo">Título:</label><br>
+        <input type="text" name="titulo" value="{{ libro.titulo }}" required><br><br>
+
+        <label for="autor">Autor:</label><br>
+        <input type="text" name="autor" value="{{ libro.autor }}" required><br><br>
+
+        <label for="genero">Género:</label><br>
+        <input type="text" name="genero" value="{{ libro.genero }}" required><br><br>
+
+        <label for="anio">Año:</label><br>
+        <input type="text" name="anio" value="{{ libro.anio }}" required><br><br>
+
+        <label for="resena">Reseña:</label><br>
+        <textarea name="resena" rows="5" required>{{ libro.resena }}</textarea><br><br>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <a href="{% url 'lista_libros' %}">Volver a la lista</a>
+</body>
+</html>
+
+

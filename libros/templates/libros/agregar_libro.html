@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Agregar libro</title></head>
+<body>
+    <h1> Agregar nuevo libro</h1>
+
+    <!-- FORMULARIO HTML que envía los datos -->
+    <form method="POST">
+        {% csrf_token %}
+        <label>Título:</label><br>
+        <input type="text" name="titulo"><br><br>
+
+        <label>Autor:</label><br>
+        <input type="text" name="autor"><br><br>
+
+        <label>Género:</label><br>
+        <input type="text" name="genero"><br><br>
+
+        <label>Año:</label><br>
+        <input type="number" name="anio"><br><br>
+
+        <label>Reseña:</label><br>
+        <textarea name="resena"></textarea><br><br>
+
+        <button type="submit">Guardar libro</button>
+    </form>
+
+    <a href="{% url 'lista_libros' %}">Volver a la lista</a>
+</body>
+</html>

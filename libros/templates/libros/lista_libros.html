@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<head><title>Lista de Libros</title> </head>
+
+<body>
+    <h1>Lista de libros </h1>
+    <a href="{% url 'inicio' %}"> Inicio</a>
+    <a href="{% url 'agregar_libro' %}">Agregar libro</a>
+    <ul>
+        {% for libro in libros %}
+            <li>
+                <strong>{{ libro.titulo }}</strong> - {{ libro.autor }} ({{ libro.anio_publicacion }})<br>
+                Género: {{ libro.genero }}<br>
+                Reseña: {{ libro.reseña }}<br>
+                <a href="{% url 'editar_libro' libro.id %}">✏️ Editar</a> |
+                <a href="{% url 'eliminar_libro' libro.id %}">🗑️ Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No hay libros registrados aún.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
